@@ -3,802 +3,735 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Doit Trade | Industrial Jewelry Solutions</title>
+    <title>Doit Trade | PGM & Alloy Trading Platform</title>
     <!-- Font Awesome for Icons -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        /* --- CSS VARIABLES (BRAND COLORS) --- */
+        /* --- DOIT TRADE BRIGHT THEME --- */
         :root {
-            --primary-dark: #000080; /* Navy Blue */
-            --primary-light: #00aae4; /* Cyan Blue */
-            --accent: #ffcc00; /* Gold Accent */
-            --bg-light: #f4f7f6;
-            --white: #ffffff;
-            --text-dark: #333333;
-            --text-light: #666666;
-            --success: #28a745;
-            --success-light: #d4edda;
-            --danger: #dc3545;
-            --danger-light: #f8d7da;
-            --border-color: #e0e0e0;
-            --wa-green: #25D366; /* WhatsApp Green */
+            --bg-body: #f8f9fa; /* Light Gray */
+            --bg-panel: #ffffff; /* White */
+            --bg-header: #ffffff;
+            --accent: #00aae4; /* Bright Blue from "Doit" */
+            --accent-dark: #002244; /* Dark Blue from "Trade" */
+            --accent-hover: #0095c7;
+            --text-main: #212529; /* Very Dark Gray */
+            --text-muted: #6c757d; /* Medium Gray */
+            --border-color: #dee2e6; /* Light Gray Border */
+            --up-text: #198754; /* Bootstrap Green */
+            --down-text: #dc3545; /* Bootstrap Red */
+            --up-bg-flash: #d1e7dd; /* Light Green for Flash */
+            --down-bg-flash: #f8d7da; /* Light Red for Flash */
+            --wa-green: #25D366;
         }
 
-        /* --- GLOBAL RESET --- */
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; scroll-behavior: smooth; }
-        body { background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
-        a { text-decoration: none; color: inherit; transition: 0.3s; cursor: pointer;}
-        ul { list-style: none; }
-        .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', 'Arial', sans-serif; }
+        body { background-color: var(--bg-body); color: var(--text-main); font-size: 16px; line-height: 1.6; display: flex; flex-direction: column; min-height: 100vh;}
+        a { text-decoration: none; cursor: pointer; color: var(--accent); }
+        a:hover { color: var(--accent-hover); }
+        .container { width: 95%; max-width: 1200px; margin: 0 auto; }
+
+        /* --- TOP CLOCK BAR --- */
+        .top-bar { background: var(--bg-body); border-bottom: 1px solid var(--border-color); padding: 8px 0; font-size: 13px; color: var(--text-muted); }
+        #clock { color: var(--accent-dark); font-weight: bold; font-family: monospace; font-size: 14px; }
+
+        /* --- LOGO & LOGIN HEADER --- */
+        .main-header { background: var(--bg-header); padding: 20px 0; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .header-flex { display: flex; justify-content: space-between; align-items: center; }
+        .logo-text { display: flex; align-items: center; font-size: 38px; font-weight: 900; font-family: 'Arial Black', sans-serif; letter-spacing: -2px; }
+        .logo-text .handshake-icon { font-size: 30px; margin: 0 5px; color: var(--accent); }
+        .logo-text sup { color: var(--text-main); }
+        .btn-primary { background: var(--accent); color: #ffffff; border: none; padding: 10px 22px; font-weight: bold; border-radius: 4px; cursor: pointer; transition: 0.2s; }
+        .btn-primary:hover { background: var(--accent-hover); }
+        .btn-outline { background: transparent; color: var(--accent); border: 2px solid var(--accent); padding: 8px 20px; font-weight: bold; border-radius: 4px; cursor: pointer; margin-left: 10px; transition: 0.2s; }
+        .btn-outline:hover { background: var(--accent); color: #ffffff; }
+        .hamburger { display: none; color: var(--accent-dark); font-size: 26px; cursor: pointer; margin-left: 15px; }
+
+        /* --- NAVIGATION --- */
+        .main-nav { background: var(--bg-header); border-top: 1px solid var(--border-color); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .main-nav ul { list-style: none; display: flex; flex-wrap: wrap; margin: 0; padding: 0; align-items: center; }
+        .main-nav li a { display: block; padding: 14px 20px; color: var(--text-muted); font-weight: bold; font-size: 14px; text-transform: uppercase; transition: 0.3s; }
+        .main-nav li a:hover, .main-nav li a.active { color: var(--accent-dark); }
+        .dropdown { position: relative; }
+        .dropdown-content { display: none; position: absolute; background-color: var(--bg-header); min-width: 200px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 1; border: 1px solid var(--border-color); border-radius: 4px; margin-top: 1px; }
+        .dropdown-content a { font-size: 13px; text-transform: none; padding: 12px 16px; color: var(--text-main); }
+        .dropdown-content a:hover { background-color: var(--bg-body); }
+        .dropdown:hover .dropdown-content { display: block; }
         
-        .btn-main { background: linear-gradient(90deg, var(--primary-dark), var(--primary-light)); color: var(--white); padding: 10px 25px; border-radius: 5px; border: none; font-weight: 600; cursor: pointer; display: inline-block; }
-        .btn-main:hover { opacity: 0.9; transform: translateY(-2px); }
-
-        /* --- TOP BAR & HEADER --- */
-        .top-bar { background-color: var(--primary-dark); color: var(--white); padding: 8px 0; font-size: 13px; }
-        .top-bar .container { display: flex; justify-content: space-between; align-items: center; }
-        .contact-info span { margin-right: 15px; }
-        .contact-info i { color: var(--primary-light); margin-right: 5px; }
-
-        header { background: var(--white); box-shadow: 0 4px 12px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
-        .nav-wrapper { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; }
-        
-        /* --- LOGO STYLING --- */
-        .logo-link { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-        /* Logo image is now visible by default */
-        .logo-img { height: 40px; width: auto; display: block; } 
-        
-        /* NAVIGATION */
-        .nav-menu { display: flex; gap: 20px; flex-wrap: wrap; }
-        .nav-menu li a { font-weight: 600; color: var(--primary-dark); font-size: 14px; position: relative; cursor: pointer; }
-        .nav-menu li a::after { content: ''; width: 0; height: 2px; background: var(--primary-light); position: absolute; bottom: -5px; left: 0; transition: 0.3s; }
-        .nav-menu li a:hover::after, .nav-menu li a.active-link::after { width: 100%; }
-        .hamburger { display: none; font-size: 24px; color: var(--primary-dark); cursor: pointer; }
-
-        /* --- PAGE VIEWS (SPA LOGIC) --- */
-        .page-view { display: none; animation: fadeIn 0.4s ease-in-out; }
-        .page-view.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-        /* --- HERO SECTION --- */
-        .hero { background: linear-gradient(rgba(0, 0, 80, 0.8), rgba(0, 170, 228, 0.6)), url('https://images.unsplash.com/photo-1599643478518-17488fbbcd75?q=80&w=1920&auto=format&fit=crop'); background-size: cover; background-position: center; height: 450px; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white); padding: 20px; }
-        .hero h1 { font-size: 48px; margin-bottom: 15px; text-shadow: 0 2px 5px rgba(0,0,0,0.3); }
-        .hero p { font-size: 18px; margin-bottom: 25px; max-width: 700px; margin-left: auto; margin-right: auto; }
-
         /* --- MARQUEE --- */
-        .marquee-wrap { background: var(--primary-dark); color: var(--white); padding: 8px 0; display: flex; align-items: center; }
-        .marquee-tag { background: var(--primary-light); padding: 2px 8px; font-size: 11px; font-weight: bold; border-radius: 3px; margin-left: 5%; white-space: nowrap; }
-        marquee { font-size: 14px; width: 100%; padding-left: 15px; font-weight: 500;}
+        .marquee-wrap { background: var(--accent-dark); padding: 8px 0; display: flex; align-items: center; }
+        .marquee-label { background: var(--accent); color: #ffffff; padding: 4px 12px; font-weight: bold; font-size: 12px; margin-right: 15px; border-radius: 2px; }
+        marquee { color: #ffffff; font-size: 14px; font-weight: bold; }
 
-        /* --- LIVE RATES TERMINAL --- */
-        .rates-section { margin-top: -60px; padding-bottom: 50px; position: relative; z-index: 10; }
-        .terminal-card { background: var(--white); border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); border: 1px solid var(--border-color); }
-        .terminal-head { background: var(--primary-dark); color: var(--white); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-radius: 8px 8px 0 0;}
-        .terminal-head h3 { display: flex; align-items: center; gap: 10px; font-size: 18px; margin: 0; }
-        .live-dot { height: 12px; width: 12px; background-color: #00ff00; border-radius: 50%; display: inline-block; animation: blink 1s infinite; box-shadow: 0 0 8px #00ff00; }
-        @keyframes blink { 50% { opacity: 0.4; } }
-        
-        .rate-table { width: 100%; border-collapse: collapse; text-align: center; }
-        .rate-table th { background: #f4f7f6; color: var(--text-dark); padding: 15px; font-size: 13px; text-transform: uppercase; border-bottom: 2px solid var(--border-color); }
-        .rate-table td { padding: 18px 15px; border-bottom: 1px solid var(--border-color); font-weight: 700; font-size: 18px; color: #111; transition: background-color 0.4s ease; }
-        
-        .metal-name { font-size: 18px; color: var(--primary-dark); text-align: left; }
-        .metal-desc { font-size: 12px; color: var(--text-light); font-weight: normal; display: block; margin-top: 4px; }
-        
-        .flash-up { animation: flashGreen 1s ease-out; color: var(--success) !important; }
-        .flash-down { animation: flashRed 1s ease-out; color: var(--danger) !important; }
-        @keyframes flashGreen { 0% { background-color: var(--success-light); } 100% { background-color: transparent; } }
-        @keyframes flashRed { 0% { background-color: var(--danger-light); } 100% { background-color: transparent; } }
+        /* --- SPA LOGIC --- */
+        .page-view { display: none; animation: fadeIn 0.4s ease-in-out; flex: 1; }
+        .page-view.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-        .btn-book-terminal { padding: 8px 16px; border: 2px solid var(--primary-light); color: var(--primary-light); background: transparent; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; transition: 0.2s; }
-        .btn-book-terminal:hover { background: var(--primary-light); color: var(--white); }
-
-        /* --- HOME PRODUCTS CARDS --- */
-        .section-title { text-align: center; margin-bottom: 50px; color: var(--primary-dark); }
-        .section-title h2 { font-size: 32px; position: relative; display: inline-block; }
-        .section-title h2::after { content: ''; display: block; width: 60px; height: 3px; background: var(--primary-light); margin: 10px auto 0; }
-
-        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; padding: 0 0 60px; }
-        .product-card { background: var(--white); border: 1px solid #eee; border-radius: 8px; overflow: hidden; transition: 0.3s; cursor: pointer; position: relative; }
-        .product-card:hover { box-shadow: 0 10px 25px rgba(0,170,228,0.2); transform: translateY(-5px); border-color: var(--primary-light); }
-        .p-icon { height: 180px; background: #f8f9fa; display: flex; align-items: center; justify-content: center; font-size: 50px; color: var(--primary-light); transition: 0.3s; }
-        .product-card:hover .p-icon { background: var(--primary-dark); color: var(--white); }
-        .p-info { padding: 25px; text-align: center; }
-        .p-info h3 { margin-bottom: 10px; color: var(--primary-dark); }
-        .p-info p { font-size: 14px; color: var(--text-light); margin-bottom: 20px; }
-        .btn-view-range { pointer-events: none; padding: 8px 20px; border: 1px solid var(--primary-dark); color: var(--primary-dark); background: transparent; border-radius: 4px; font-weight: bold; width: 100%; transition: 0.3s; }
-        .product-card:hover .btn-view-range { background: var(--primary-dark); color: var(--white); }
-
-        /* --- INTERNAL PRODUCT PAGE STYLES --- */
-        .page-header { background: var(--primary-dark); color: white; padding: 60px 0; text-align: center; }
-        .page-header h1 { font-size: 40px; margin-bottom: 10px; }
-        .page-header p { font-size: 18px; color: var(--primary-light); }
+        /* --- NEW HOME PAGE STYLES --- */
+        .hero-banner { text-align: center; padding: 80px 20px; background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), url(https://via.placeholder.com/1200x400.png/E0E0E0/FFFFFF?text=) center/cover no-repeat; }
+        .hero-banner h1 { font-size: 48px; color: var(--accent-dark); margin-bottom: 15px; font-family: 'Arial Black', sans-serif; }
+        .hero-banner p { font-size: 20px; color: var(--text-muted); margin-bottom: 30px; }
+        .hero-banner .btn-primary { margin: 0 10px; }
+        .intro-section, .app-section-wrap { padding: 60px 0; }
+        .intro-section h2 { font-size: 32px; color: var(--accent-dark); text-align: center; margin-bottom: 25px; }
+        .intro-section p { text-align: center; max-width: 800px; margin: 0 auto; color: var(--text-muted); }
+        .app-section { display: flex; align-items: center; gap: 40px; background: var(--bg-panel); padding: 40px; border-radius: 8px; border: 1px solid var(--border-color); }
+        .app-text h2 { font-size: 36px; color: var(--accent-dark); }
+        .store-btn { display: inline-block; background: #e9ecef; color: var(--text-main); padding: 10px 20px; border-radius: 5px; margin-right: 10px; border: 1px solid var(--border-color); }
+        .store-btn:hover { background: #dce1e5; }
         
-        .back-link { display: inline-block; margin: 30px 0 10px; color: var(--primary-light); font-weight: bold; cursor: pointer; font-size: 16px; }
-        .back-link:hover { text-decoration: underline; color: var(--primary-dark); }
-        
-        .catalog-container { background: var(--white); padding: 40px; border-radius: 8px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); margin-bottom: 60px; border-top: 5px solid var(--primary-light);}
-        .catalog-category { margin-bottom: 40px; }
-        .catalog-category h4 { background: #f0f4f8; padding: 12px 20px; border-left: 5px solid var(--primary-light); color: var(--primary-dark); font-size: 20px; margin-bottom: 20px; }
-        .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
-        
-        /* New Catalog Item Style with Price & Booking */
-        .catalog-item { display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--border-color); border-radius: 6px; padding: 20px; background: #fff; transition: 0.3s; }
-        .catalog-item:hover { border-color: var(--primary-light); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
-        .catalog-item h5 { color: var(--primary-dark); font-size: 18px; margin-bottom: 8px; }
-        .item-code { font-weight: bold; color: var(--primary-light); background: #e6f7ff; padding: 4px 10px; border-radius: 4px; font-size: 13px; display: inline-block; margin-bottom: 15px;}
-        
-        .product-action { margin-top: 20px; border-top: 1px dashed #eee; padding-top: 15px; }
-        .price-tag { font-size: 20px; font-weight: bold; color: var(--text-dark); margin-bottom: 10px; }
-        .price-tag small { font-size: 13px; color: var(--text-light); font-weight: normal; }
-        .action-flex { display: flex; gap: 10px; }
-        .qty-input { width: 70px; padding: 8px; border: 1px solid #ccc; border-radius: 4px; text-align: center; font-weight: bold; font-size: 14px; }
-        .btn-wa { flex: 1; background: var(--wa-green); color: white; padding: 10px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 14px; display: flex; justify-content: center; align-items: center; gap: 8px; transition: 0.2s; }
-        .btn-wa:hover { background: #1ebd50; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(37,211,102,0.3); }
+        /* --- TABLE STYLES --- */
+        .spot-container { display: flex; gap: 20px; padding: 30px 0; flex-wrap: wrap; }
+        .spot-box { flex: 1; min-width: 250px; background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 8px; padding: 15px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.04); }
+        .spot-box h3 { color: var(--accent-dark); margin: 0 0 10px 0; font-size: 18px; text-transform: uppercase; font-weight: 600; }
+        .spot-price { font-size: 34px; font-weight: bold; color: var(--up-text); margin-bottom: 5px; font-family: monospace; transition: color 0.3s; }
+        .table-wrap { background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; overflow-x: auto; margin-bottom: 50px; }
+        .trading-table { width: 100%; border-collapse: collapse; }
+        .trading-table th { background: #f1f3f5; color: var(--text-muted); padding: 15px; font-size: 12px; border-bottom: 1px solid var(--border-color); text-transform: uppercase; }
+        .trading-table td { padding: 15px; text-align: center; border-bottom: 1px solid var(--border-color); vertical-align: middle; }
+        .cat-header td { background: #eef9fd; color: var(--accent-dark); text-align: left; font-weight: bold; font-size: 15px; padding: 12px 15px; }
+        .prod-cell { text-align: left; }
+        .prod-cell strong { color: var(--accent-dark); font-size: 15px; }
+        .sub-text { font-size: 12px; color: var(--text-muted); display: block; margin-top: 4px;}
+        .price-box { background: #f8f9fa; color: var(--text-main); font-size: 22px; font-weight: bold; padding: 10px; border-radius: 3px; border: 1px solid var(--border-color); display: inline-block; min-width: 110px; font-family: monospace; }
+        .qty-input { width: 70px; background: var(--bg-panel); color: var(--accent-dark); border: 1px solid var(--border-color); padding: 10px; text-align: center; font-weight: bold; font-size: 16px; border-radius: 3px; }
 
-        /* --- BANK & CONTACT --- */
-        .info-section { padding: 60px 0; background: var(--white); }
-        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 50px; }
-        .bank-box { border-left: 4px solid var(--primary-dark); background: #f9f9f9; padding: 25px; }
-        .bank-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #ddd; }
-        .bank-row:last-child { border-bottom: none; }
-        .bank-label { font-weight: bold; color: var(--primary-dark); }
-        .contact-box h3 { margin-bottom: 20px; color: var(--primary-dark); }
-        .c-item { display: flex; gap: 15px; margin-bottom: 20px; }
-        .c-item i { width: 40px; height: 40px; background: var(--primary-light); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        /* --- FLASHING ANIMATIONS FOR BRIGHT THEME --- */
+        @keyframes flashGreen { 0% { background: var(--up-bg-flash); } 100% { background: #f8f9fa; } }
+        @keyframes flashRed { 0% { background: var(--down-bg-flash); } 100% { background: #f8f9fa; } }
+        .flash-up { animation: flashGreen 1s ease-out forwards; }
+        .flash-down { animation: flashRed 1s ease-out forwards; }
+
+        /* --- INTERNAL PAGES --- */
+        .internal-page { padding: 40px 0; }
+        .page-title { color: var(--accent-dark); font-size: 28px; border-bottom: 2px solid var(--accent); padding-bottom: 10px; margin-bottom: 30px; display: inline-block; text-transform: uppercase; }
+        .info-card { background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 8px; padding: 25px; margin-bottom: 20px;}
+        .info-card h3 { color: var(--accent-dark); margin-bottom: 10px;}
 
         /* --- FOOTER --- */
-        footer { background: var(--primary-dark); color: #ccc; padding: 50px 0 20px; font-size: 14px; }
-        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-bottom: 30px; }
-        .footer-col h4 { color: var(--white); margin-bottom: 20px; font-size: 18px; }
-        .footer-col a { color: #ccc; display: block; margin-bottom: 8px; cursor: pointer; }
-        .footer-col a:hover { color: var(--primary-light); padding-left: 5px; }
-        .copyright { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; margin-top: 20px; }
+        footer { background: var(--accent-dark); color: #e0e0e0; padding: 50px 0 20px; font-size: 14px; margin-top: auto; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h3 { color: #ffffff; font-size: 18px; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 10px; }
+        .footer-col p { margin-bottom: 10px; }
+        .footer-col ul { list-style: none; padding: 0; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col a { color: #e0e0e0; transition: 0.3s; }
+        .footer-col a:hover { color: var(--accent); padding-left: 5px; }
+        .footer-col i { color: var(--accent); margin-right: 10px; width: 15px; text-align: center; }
+        .footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; color: #a0a0a0; }
 
-        /* --- RESPONSIVE CSS --- */
+        /* Re-used styles */
+        .app-image .fa-mobile-alt, .app-text ul li i { color: var(--accent); }
+        .app-text ul { list-style: none; padding-left: 0; margin-bottom: 30px; }
+        .app-text li { margin-bottom: 10px; color: var(--text-main); }
+        .dash { color: #ccc; font-size: 22px; font-weight: bold; }
+        .book-btn { background: var(--wa-green); color: #fff; border: none; padding: 10px 15px; font-weight: bold; font-size: 13px; border-radius: 3px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 auto; transition: 0.2s; }
+        .book-btn:hover { background: #1ebd50; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .app-section { flex-direction: column; text-align: center; }
+            .app-image .fa-mobile-alt { font-size: 120px; margin-bottom: 10px; }
+            .app-text ul li { text-align: left; display: inline-block; width: 100%; max-width: 300px;}
+        }
         @media (max-width: 768px) {
-            .nav-menu { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; width: 100%; background: var(--white); padding: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
-            .nav-menu.active { display: flex; }
-            .hamburger { display: block; }
-            .hero h1 { font-size: 32px; }
-            .rate-table th { font-size: 11px; padding: 10px; }
-            .rate-table td { font-size: 15px; padding: 12px 8px; }
-            .metal-name { font-size: 15px; }
-            .catalog-container { padding: 20px; }
+            .main-nav ul { display: none; flex-direction: column; width: 100%; position: absolute; top: 100%; left: 0; background: var(--bg-header); border-bottom: 1px solid var(--border-color); }
+            .main-nav ul.active { display: flex; }
+            .hamburger { display: inline-block; }
+            .btn-outline { display: none; }
+            .dropdown:hover .dropdown-content { display: none; }
+            .dropdown.active .dropdown-content { display: block; position: static; box-shadow: none; border: none; }
+            .hero-banner h1 { font-size: 32px; }
+            .hero-banner p { font-size: 16px; }
+            .trading-table th, .trading-table td { font-size: 12px; padding: 10px 5px; }
+            .price-box { min-width: 75px; font-size: 16px; padding: 6px;}
+            .qty-input { width: 60px; padding: 8px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- PERSISTENT TOP BAR -->
+    <!-- TOP BAR (CLOCK) -->
     <div class="top-bar">
-        <div class="container">
-            <div class="contact-info">
-                <span><i class="fas fa-envelope"></i> sales@doitindustries.in</span>
-                <span><i class="fas fa-phone-alt"></i> 022 42701234</span>
-            </div>
-            <div class="social-icons">
-                <i class="fab fa-facebook-f"></i> &nbsp; <i class="fab fa-instagram"></i>
-            </div>
+        <div class="container" style="display: flex; justify-content: space-between;">
+            <div>Welcome to Doit Industries</div>
+            <div id="clock">Mon 00:00:00 PM</div>
         </div>
     </div>
 
-    <!-- PERSISTENT HEADER & NAVIGATION -->
-    <header>
-        <div class="container nav-wrapper">
-            <!-- Logo clicks back to Home -->
-            <a onclick="showPage('view-home')" class="logo-link">
-                
-                <!-- IMPORTANT: Save the attached logo image as 'logo.png' in the same folder -->
-                <img src="logo.png" alt="Doit Trade Logo" class="logo-img" id="mainLogo" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
-                
-                <!-- Fallback Text+Icon Logo if image is missing -->
-                <div id="logoFallback" style="display: none; align-items: center; font-family: 'Arial Black', Impact, sans-serif; font-size: 32px; letter-spacing: -1px; font-weight: 900;">
+    <!-- MAIN HEADER -->
+    <header class="main-header">
+        <div class="container header-flex">
+            <div class="logo-area" onclick="showPage('view-home')" style="cursor:pointer;">
+                <div class="logo-text">
                     <span style="color: #00aae4;">Doit</span>
-                    <i class="far fa-handshake" style="color: #000080; font-size: 26px; margin: 0 5px;"></i>
-                    <span style="color: #000080;">Trade</span>
-                    <sup style="font-size: 12px; color: #000; margin-top: -15px; margin-left: 2px;">TM</sup>
+                    <i class="fas fa-handshake handshake-icon"></i>
+                    <span style="color: #002244;">Trade</span>
+                    <sup style="font-size: 14px; margin-left:2px; align-self:flex-start;">TM</sup>
                 </div>
-
-            </a>
-
-            <!-- SPA Nav Links -->
-            <ul class="nav-menu" id="navMenu">
-                <li><a onclick="showPage('view-home')" id="nav-home" class="active-link">Home / Rates</a></li>
-                <li><a onclick="showPage('view-metdoit')" id="nav-metdoit">Metdoit</a></li>
-                <li><a onclick="showPage('view-rhodoit')" id="nav-rhodoit">Rhodoit</a></li>
-                <li><a onclick="showPage('view-palladium')" id="nav-palladium">Palladium</a></li>
-                <li><a onclick="showPage('view-platinum')" id="nav-platinum">Platinum</a></li>
-            </ul>
-
-            <div style="display: flex; align-items: center; gap: 15px;">
-                <button class="btn-main">Login</button>
-                <i class="fas fa-bars hamburger" onclick="document.getElementById('navMenu').classList.toggle('active')"></i>
+            </div>
+            <div class="login-area" style="display:flex; align-items:center;">
+                <button class="btn-primary">LOGIN</button>
+                <button class="btn-outline">REGISTER</button>
+                <i class="fas fa-bars hamburger" onclick="toggleMobileMenu()"></i>
             </div>
         </div>
     </header>
 
+    <!-- NAVIGATION MENU -->
+    <nav class="main-nav">
+        <div class="container">
+            <ul id="navMenu">
+                <li><a onclick="showPage('view-home')" id="nav-home" class="active">Home</a></li>
+                <li><a onclick="showPage('view-liverates')" id="nav-liverates">Live Rates & Products</a></li>
+                <li class="dropdown" id="products-dropdown">
+                    <a href="javascript:void(0);">Products <i class="fas fa-chevron-down" style="font-size: 10px;"></i></a>
+                    <div class="dropdown-content">
+                        <a onclick="showPage('view-rhodoit')">RhoDoit Solutions</a>
+                        <a onclick="showPage('view-metdoit')">MetDoit Alloys</a>
+                        <a onclick="showPage('view-platinum')">Platinum Products</a>
+                        <a onclick="showPage('view-palladium')">Palladium Products</a>
+                    </div>
+                </li>
+                <li><a onclick="showPage('view-kyc')" id="nav-kyc">KYC</a></li>
+                <li><a onclick="showPage('view-bank')" id="nav-bank">Bank Details</a></li>
+            </ul>
+        </div>
+    </nav>
 
-    <!-- ============================================== -->
-    <!-- VIEW 1: HOME PAGE (DEFAULT)                    -->
-    <!-- ============================================== -->
+    <!-- MARQUEE -->
+    <div class="marquee-wrap">
+        <div class="container" style="display:flex; align-items:center;">
+            <div class="marquee-label">LIVE UPDATES</div>
+            <marquee>Live Booking Open. Best rates for Platinum, Palladium, and Rhodium. For bulk booking call dealing desk: +91-8828851160. Official Android & iOS App is Live!</marquee>
+        </div>
+    </div>
+
+    <!-- VIEW 1: NEW HOME PAGE -->
     <div id="view-home" class="page-view active">
-        
-        <section class="hero">
-            <div class="container">
-                <h1>India's Premier Precious Metal <br> & Alloy Trading Platform</h1>
-                <p>Live Industrial Rates for Rhodium, Palladium, and Platinum. Authorized Suppliers of Metdoit™.</p>
-                <button onclick="document.getElementById('rates').scrollIntoView()" class="btn-main" style="background: var(--white); color: var(--primary-dark);">View Live Spot Rates</button>
+        <section class="hero-banner">
+            <h1>India's Premier PGM & Alloy Trading Platform</h1>
+            <p>Live Industrial Rates For Rhodium, Palladium And Platinum. Authorized suppliers of Metdoit™</p>
+            <div>
+                <button class="btn-primary" onclick="showPage('view-liverates')">View Live Rates</button>
+                <button class="btn-outline" onclick="document.getElementById('app-section-id').scrollIntoView({ behavior: 'smooth' });">Download App</button>
             </div>
         </section>
-
-        <div class="marquee-wrap">
+        <section class="intro-section">
             <div class="container">
-                <span class="marquee-tag">LIVE UPDATES</span>
-                <marquee>MARKET OPEN. Spot rates updating live for Rhodium, Palladium, and Platinum. Place your bookings before 8:30 PM.</marquee>
-            </div>
-        </div>
-
-        <section class="rates-section" id="rates">
-            <div class="container">
-                <div class="terminal-card">
-                    <div class="terminal-head">
-                        <h3><span class="live-dot"></span> LIVE SPOT RATES</h3>
-                        <small>Rates per GM | Excl. GST</small>
-                    </div>
-                    <div style="overflow-x:auto;">
-                        <table class="rate-table">
-                            <thead>
-                                <tr>
-                                    <th style="text-align: left;">Metal</th>
-                                    <th>Bid (We Buy)</th>
-                                    <th>Ask (We Sell)</th>
-                                    <th>High / Low</th>
-                                    <th>Trade</th>
-                                </tr>
-                            </thead>
-                            <tbody id="rateBody">
-                                <!-- JS loads Rhodium, Palladium, Platinum here -->
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+                <h2>Welcome to Doit Trade (Doit Industries Limited)</h2>
+                <p>We are a specialized trading house catering to Jewelry Manufacturers and Investors. Unlike traditional dealers, we offer a complete range of precious metals—from Industrial PGMs (Platinum Group Metals) to Manufacturing Alloys.</p>
             </div>
         </section>
-
-        <section class="container" style="padding-top: 30px; padding-bottom: 60px;">
-            <div class="section-title">
-                <h2>Our Full Product Range</h2>
-                <p>Click any product to view its detailed industrial catalog & pricing</p>
-            </div>
-            
-            <div class="products-grid">
-                <div class="product-card" onclick="showPage('view-metdoit')">
-                    <div class="p-icon"><i class="fas fa-layer-group"></i></div>
-                    <div class="p-info">
-                        <h3>Metdoit™ Master Alloys</h3>
-                        <p>High-performance alloys for Yellow, White, and Rose Gold casting.</p>
-                        <button class="btn-view-range">View Catalog</button>
-                    </div>
+        <section class="app-section-wrap" id="app-section-id">
+            <div class="container"><div class="app-section">
+                <div class="app-image"><i class="fas fa-mobile-alt" style="font-size: 250px;"></i></div>
+                <div class="app-text">
+                    <h2>Trade Smart. Trade Fast.</h2>
+                    <p>Get real-time spot rates and lock prices instantly with the Doit Trade Mobile App.</p>
+                    <ul>
+                        <li><i class="fas fa-rocket"></i> Live Rhodium, Platinum & Palladium rates</li>
+                        <li><i class="fas fa-bell"></i> Custom Rate Alerts</li>
+                        <li><i class="fas fa-chart-line"></i> Easy Booking & Order Tracking</li>
+                    </ul>
+                    <a href="#" class="store-btn"><i class="fab fa-google-play"></i> Google Play Store</a>
+                    <a href="#" class="store-btn"><i class="fab fa-apple"></i> Apple App Store</a>
                 </div>
-                
-                <div class="product-card" onclick="showPage('view-rhodoit')">
-                    <div class="p-icon"><i class="fas fa-flask"></i></div>
-                    <div class="p-info">
-                        <h3>Rhodoit™ Chemicals</h3>
-                        <p>Ready-to-use Rhodium White and Black plating bath solutions.</p>
-                        <button class="btn-view-range">View Catalog</button>
-                    </div>
-                </div>
-
-                <div class="product-card" onclick="showPage('view-palladium')">
-                    <div class="p-icon"><i class="fas fa-coins"></i></div>
-                    <div class="p-info">
-                        <h3>Palladium Metal</h3>
-                        <p>High purity Palladium (Pd) in Sponge and Grain formats.</p>
-                        <button class="btn-view-range">View Catalog</button>
-                    </div>
-                </div>
-
-                <div class="product-card" onclick="showPage('view-platinum')">
-                    <div class="p-icon"><i class="far fa-gem"></i></div>
-                    <div class="p-info">
-                        <h3>Platinum Metal</h3>
-                        <p>Premium 999.5 Purity Platinum for high-end jewelry casting.</p>
-                        <button class="btn-view-range">View Catalog</button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section on Home Page -->
-        <section class="info-section">
-            <div class="container">
-                <div class="info-grid">
-                    <div class="bank-details">
-                        <div class="section-title" style="text-align: left; margin-bottom: 20px;"><h2>Bank Details</h2></div>
-                        <div class="bank-box">
-                            <div class="bank-row"><span class="bank-label">Beneficiary Name</span><span><strong>Doit Industries Limited</strong></span></div>
-                            <div class="bank-row"><span class="bank-label">Bank Name</span><span>Kotak Mahindra Bank</span></div>
-                            <div class="bank-row"><span class="bank-label">Account No.</span><span><strong>9711405715</strong></span></div>
-                            <div class="bank-row"><span class="bank-label">IFSC Code</span><span>KKBK0000643</span></div>
-                        </div>
-                    </div>
-                    <div class="contact-box">
-                        <div class="section-title" style="text-align: left; margin-bottom: 20px;"><h2>Contact Us</h2></div>
-                        <div class="c-item"><i class="fas fa-map-marker-alt"></i><div><strong>Office:</strong><p>Andheri East, Mumbai - 400093.</p></div></div>
-                        <div class="c-item"><i class="fas fa-phone-alt"></i><div><strong>Booking Desk:</strong><p>022 42701234</p></div></div>
-                    </div>
-                </div>
-            </div>
+            </div></div>
         </section>
     </div>
 
-
-    <!-- ============================================== -->
-    <!-- VIEW 2: METDOIT CATALOG PAGE                   -->
-    <!-- ============================================== -->
-    <div id="view-metdoit" class="page-view">
-        <div class="page-header">
-            <div class="container">
-                <h1>METDOIT™ Master Alloys</h1>
-                <p>Advanced Solutions for Yellow, White & Rose Gold</p>
+    <!-- VIEW 2: LIVE RATES (ALL PRODUCTS) -->
+    <div id="view-liverates" class="page-view">
+        <div class="container" style="padding-top: 20px;">
+            <div class="spot-container">
+                <div class="spot-box">
+                    <h3>RHODIUM</h3>
+                    <div class="spot-price" id="spot-rh">35,000</div>
+                    <div class="spot-hl" id="spot-rh-hl">L: 30000 | H: 35000</div>
+                </div>
+                <div class="spot-box">
+                    <h3>PALLADIUM</h3>
+                    <div class="spot-price" id="spot-pd">6,000</div>
+                    <div class="spot-hl" id="spot-pd-hl">L: 5800 | H: 6000</div>
+                </div>
+                <div class="spot-box">
+                    <h3>PLATINUM</h3>
+                    <div class="spot-price" id="spot-pt">8,500</div>
+                    <div class="spot-hl" id="spot-pt-hl">L: 8000 | H: 8500</div>
+                </div>
             </div>
-        </div>
-        <div class="container">
-            <a onclick="showPage('view-home')" class="back-link"><i class="fas fa-arrow-left"></i> Back to Home</a>
             
-            <div class="catalog-container">
-                
-                <div class="catalog-category">
-                    <h4><i class="fas fa-ring" style="color:#d4af37;"></i> Yellow Gold Alloys</h4>
-                    <div class="catalog-grid">
-                        <div class="catalog-item">
-                            <div>
-                                <h5>Investment Casting</h5>
-                                <span class="item-code">PRY82</span>
-                                <p>Specialist in investment casting with stones. SOLID hardness in 22 KT.</p>
-                            </div>
-                            <div class="product-action">
-                                <div class="price-tag">₹15,500 <small>/ Kg</small></div>
-                                <div class="action-flex">
-                                    <input type="number" id="qty-pry82" class="qty-input" value="1" min="1">
-                                    <button class="btn-wa" onclick="bookWA('Metdoit PRY82 (Yellow Gold)', 15500, 'qty-pry82')"><i class="fab fa-whatsapp"></i> Book</button>
-                                </div>
-                            </div>
-                        </div>
+            <div class="table-wrap">
+                <table class="trading-table">
+                    <thead>
+                        <tr><th class="left">PRODUCTS</th><th>SELL (WE BUY)</th><th>BUY (WE SELL)</th><th>QTY</th><th>ACTION</th></tr>
+                    </thead>
+                    <tbody>
+                        <!-- PGM METALS -->
+                        <tr class="cat-header"><td colspan="5">PGM - PLATINUM GROUP METALS (Rates per Gram)</td></tr>
+                        <tr>
+                            <td class="prod-cell"><strong>Rhodium 999+ (Rh)</strong><br><span class="sub-text">Trade Unit: 10 Gms | Delivery: T+2</span></td>
+                            <td><div class="price-box" id="sell-rh">30000</div></td>
+                            <td><div class="price-box" id="buy-rh">35000</div></td>
+                            <td><input type="number" id="qty-rh999" value="10" min="10" step="10" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('Rhodium 999+', 35000, 'qty-rh999')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                        <tr>
+                            <td class="prod-cell"><strong>Palladium 999+ (Pd)</strong><br><span class="sub-text">Trade Unit: 10 Gms | Delivery: T+2</span></td>
+                            <td><div class="price-box" id="sell-pd">5800</div></td>
+                            <td><div class="price-box" id="buy-pd">6000</div></td>
+                            <td><input type="number" id="qty-pd999" value="10" min="10" step="10" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('Palladium 999+', 6000, 'qty-pd999')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                        <tr>
+                            <td class="prod-cell"><strong>Platinum 999+ (Pt)</strong><br><span class="sub-text">Trade Unit: 10 Gms | Delivery: T+2</span></td>
+                            <td><div class="price-box" id="sell-pt">8000</div></td>
+                            <td><div class="price-box" id="buy-pt">8500</div></td>
+                            <td><input type="number" id="qty-pt999" value="10" min="10" step="10" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('Platinum 999+', 8500, 'qty-pt999')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
 
-                        <div class="catalog-item">
-                            <div>
-                                <h5>Investment Casting</h5>
-                                <span class="item-code">PRYS38</span>
-                                <p>Specialist in 22KT & 18KT. Effective luster and colour due to high Silver.</p>
-                            </div>
-                            <div class="product-action">
-                                <div class="price-tag">₹15,500 <small>/ Kg</small></div>
-                                <div class="action-flex">
-                                    <input type="number" id="qty-prys38" class="qty-input" value="1" min="1">
-                                    <button class="btn-wa" onclick="bookWA('Metdoit PRYS38 (Yellow Gold)', 15500, 'qty-prys38')"><i class="fab fa-whatsapp"></i> Book</button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="catalog-item">
-                            <div>
-                                <h5>Mechanical Work</h5>
-                                <span class="item-code">PLY82</span>
-                                <p>Specialist in 22 KT Mechanical Work. Best for Bangles & Chains.</p>
-                            </div>
-                            <div class="product-action">
-                                <div class="price-tag">₹15,500 <small>/ Kg</small></div>
-                                <div class="action-flex">
-                                    <input type="number" id="qty-ply82" class="qty-input" value="1" min="1">
-                                    <button class="btn-wa" onclick="bookWA('Metdoit PLY82 (Yellow Gold)', 15500, 'qty-ply82')"><i class="fab fa-whatsapp"></i> Book</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="catalog-category">
-                    <h4><i class="fas fa-ring" style="color:#e5e4e2;"></i> White Gold Alloys</h4>
-                    <div class="catalog-grid">
-                        <div class="catalog-item">
-                            <div>
-                                <h5>Investment Casting</h5>
-                                <span class="item-code">PRW20</span>
-                                <p>Specialist for 9KT-18KT. Can be used with or without stones.</p>
-                            </div>
-                            <div class="product-action">
-                                <div class="price-tag">₹18,200 <small>/ Kg</small></div>
-                                <div class="action-flex">
-                                    <input type="number" id="qty-prw20" class="qty-input" value="1" min="1">
-                                    <button class="btn-wa" onclick="bookWA('Metdoit PRW20 (White Gold)', 18200, 'qty-prw20')"><i class="fab fa-whatsapp"></i> Book</button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="catalog-item">
-                            <div>
-                                <h5>Investment Casting</h5>
-                                <span class="item-code">PRW30</span>
-                                <p>Specialist for 10KT-18KT. Delivers the finest white colour finish.</p>
-                            </div>
-                            <div class="product-action">
-                                <div class="price-tag">₹18,200 <small>/ Kg</small></div>
-                                <div class="action-flex">
-                                    <input type="number" id="qty-prw30" class="qty-input" value="1" min="1">
-                                    <button class="btn-wa" onclick="bookWA('Metdoit PRW30 (White Gold)', 18200, 'qty-prw30')"><i class="fab fa-whatsapp"></i> Book</button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="catalog-item">
-                            <div>
-                                <h5>Investment & Mechanical</h5>
-                                <span class="item-code">STW17</span>
-                                <p>Nickel-safe alloy for premium mechanical and casting work.</p>
-                            </div>
-                            <div class="product-action">
-                                <div class="price-tag">₹18,200 <small>/ Kg</small></div>
-                                <div class="action-flex">
-                                    <input type="number" id="qty-stw17" class="qty-input" value="1" min="1">
-                                    <button class="btn-wa" onclick="bookWA('Metdoit STW17 (White Gold)', 18200, 'qty-stw17')"><i class="fab fa-whatsapp"></i> Book</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="catalog-category">
-                    <h4><i class="fas fa-cubes" style="color:#b87333;"></i> Copper Range</h4>
-                    <div class="catalog-grid">
-                        <div class="catalog-item">
-                            <div>
-                                <h5>Pure Copper Range</h5>
-                                <span class="item-code">Oxygen Free Copper</span>
-                                <p>Available in Nuggets, Sticks, and Drops. Essential high-purity mixing agent.</p>
-                            </div>
-                            <div class="product-action">
-                                <div class="price-tag">₹840 <small>/ Kg</small></div>
-                                <div class="action-flex">
-                                    <input type="number" id="qty-cu" class="qty-input" value="1" min="1">
-                                    <button class="btn-wa" onclick="bookWA('Oxygen Free Copper', 840, 'qty-cu')"><i class="fab fa-whatsapp"></i> Book</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
+                        <!-- RHODOIT SOLUTIONS -->
+                        <tr class="cat-header"><td colspan="5">RHODOIT™ - PLATING SOLUTIONS (Rates per Unit)</td></tr>
+                        <tr>
+                            <td class="prod-cell"><strong>RhoDoit WB Solution (2gm)</strong><br><span class="sub-text">Packing: 100ml Bottle | Delivery: T+2</span></td>
+                            <td><div class="dash">-</div></td>
+                            <td><div class="price-box">85000</div></td>
+                            <td><input type="number" id="qty-rdwb2" value="1" min="1" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('RhoDoit WB 2gm', 85000, 'qty-rdwb2')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                        <tr>
+                            <td class="prod-cell"><strong>RhoDoit WPN Solution (2gm)</strong><br><span class="sub-text">Packing: 100ml Bottle | Delivery: T+2</span></td>
+                            <td><div class="dash">-</div></td>
+                            <td><div class="price-box">85000</div></td>
+                            <td><input type="number" id="qty-rdwpn2" value="1" min="1" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('RhoDoit WPN 2gm', 85000, 'qty-rdwpn2')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                        <tr>
+                            <td class="prod-cell"><strong>RhoDoit WPN Solution (1gm)</strong><br><span class="sub-text">Packing: 100ml Bottle | Delivery: T+2</span></td>
+                            <td><div class="dash">-</div></td>
+                            <td><div class="price-box">44000</div></td>
+                            <td><input type="number" id="qty-rdwpn1" value="1" min="1" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('RhoDoit WPN 1gm', 44000, 'qty-rdwpn1')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                        <tr>
+                            <td class="prod-cell"><strong>RhoDoit BB Solution (2gm)</strong><br><span class="sub-text">Packing: 1 Ltr Bottle | Delivery: T+2</span></td>
+                            <td><div class="dash">-</div></td>
+                            <td><div class="price-box">87500</div></td>
+                            <td><input type="number" id="qty-rdbb2" value="1" min="1" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('RhoDoit BB 2gm', 87500, 'qty-rdbb2')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                        <tr>
+                            <td class="prod-cell"><strong>Additive 100ml</strong><br><span class="sub-text">Packing: 100ml Bottle | Delivery: T+2</span></td>
+                            <td><div class="dash">-</div></td>
+                            <td><div class="price-box">550</div></td>
+                            <td><input type="number" id="qty-additive" value="1" min="1" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('Additive 100ml', 550, 'qty-additive')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                        
+                        <!-- METDOIT MASTER ALLOYS -->
+                        <tr class="cat-header"><td colspan="5">METDOIT™ - MASTER ALLOYS (Rates per 100 Gms)</td></tr>
+                        <tr>
+                            <td class="prod-cell"><strong>PRYS 20% - 14Kt Alloy</strong><br><span class="sub-text">Delivery: 5 Days | Min Qty: 100 Gms</span></td>
+                            <td><div class="dash">-</div></td>
+                            <td><div class="price-box">8056</div></td>
+                            <td><input type="number" id="qty-prys20" value="100" min="100" step="100" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('PRYS 20% - 14Kt Alloy', 8056, 'qty-prys20')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                        <tr>
+                            <td class="prod-cell"><strong>SPYS 22% - 18/22 Alloy</strong><br><span class="sub-text">Delivery: 5 Days | Min Qty: 100 Gms</span></td>
+                            <td><div class="dash">-</div></td>
+                            <td><div class="price-box">8780</div></td>
+                            <td><input type="number" id="qty-spys22" value="100" min="100" step="100" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('SPYS 22% Alloy', 8780, 'qty-spys22')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                        <tr>
+                            <td class="prod-cell"><strong>PRYS 31% - 18Kt Alloy</strong><br><span class="sub-text">Delivery: 5 Days | Min Qty: 100 Gms</span></td>
+                            <td><div class="dash">-</div></td>
+                            <td><div class="price-box">11992</div></td>
+                            <td><input type="number" id="qty-prys31" value="100" min="100" step="100" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('PRYS 31% - 18Kt Alloy', 11992, 'qty-prys31')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                        <tr>
+                            <td class="prod-cell"><strong>PLY 82 - Gold Alloy</strong><br><span class="sub-text">Delivery: 5 Days | Min Qty: 100 Gms</span></td>
+                            <td><div class="dash">-</div></td>
+                            <td><div class="price-box">990</div></td>
+                            <td><input type="number" id="qty-ply82" value="100" min="100" step="100" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('PLY 82 - Gold Alloy', 990, 'qty-ply82')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                        <tr>
+                            <td class="prod-cell"><strong>STY 93 - Gold Alloy</strong><br><span class="sub-text">Delivery: 5 Days | Min Qty: 100 Gms</span></td>
+                            <td><div class="dash">-</div></td>
+                            <td><div class="price-box">550</div></td>
+                            <td><input type="number" id="qty-sty93" value="100" min="100" step="100" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('STY 93 - Gold Alloy', 550, 'qty-sty93')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                        <tr>
+                            <td class="prod-cell"><strong>PRY82 - Gold Alloy</strong><br><span class="sub-text">Delivery: 5 Days | Min Qty: 100 Gms</span></td>
+                            <td><div class="dash">-</div></td>
+                            <td><div class="price-box">990</div></td>
+                            <td><input type="number" id="qty-pry82" value="100" min="100" step="100" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('PRY82 - Gold Alloy', 990, 'qty-pry82')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                        <tr>
+                            <td class="prod-cell"><strong>PRS64 - Silver Alloy</strong><br><span class="sub-text">Delivery: 5 Days | Min Qty: 100 Gms</span></td>
+                            <td><div class="dash">-</div></td>
+                            <td><div class="price-box">550</div></td>
+                            <td><input type="number" id="qty-prs64" value="100" min="100" step="100" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('PRS64 - Silver Alloy', 550, 'qty-prs64')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                        <tr>
+                            <td class="prod-cell"><strong>PRS66 - Silver Alloy</strong><br><span class="sub-text">Delivery: 5 Days | Min Qty: 100 Gms</span></td>
+                            <td><div class="dash">-</div></td>
+                            <td><div class="price-box">450</div></td>
+                            <td><input type="number" id="qty-prs66" value="100" min="100" step="100" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('PRS66 - Silver Alloy', 450, 'qty-prs66')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                        <tr>
+                            <td class="prod-cell"><strong>SPB91 - Brass Alloy</strong><br><span class="sub-text">Delivery: 5 Days | Min Qty: 100 Gms</span></td>
+                            <td><div class="dash">-</div></td>
+                            <td><div class="price-box">207</div></td>
+                            <td><input type="number" id="qty-spb91" value="100" min="100" step="100" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('SPB91 - Brass Alloy', 207, 'qty-spb91')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                        <tr>
+                            <td class="prod-cell"><strong>SPB84 - Brass Alloy</strong><br><span class="sub-text">Delivery: 5 Days | Min Qty: 100 Gms</span></td>
+                            <td><div class="dash">-</div></td>
+                            <td><div class="price-box">270</div></td>
+                            <td><input type="number" id="qty-spb84" value="100" min="100" step="100" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('SPB84 - Brass Alloy', 270, 'qty-spb84')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
-
-
-    <!-- ============================================== -->
-    <!-- VIEW 3: RHODOIT CATALOG PAGE                   -->
-    <!-- ============================================== -->
+    
+    <!-- VIEW 3: RHODOIT CATALOG -->
     <div id="view-rhodoit" class="page-view">
-        <div class="page-header">
-            <div class="container">
-                <h1>RHODOIT™ Chemical Solutions</h1>
-                <p>Ready-to-use premium electroplating baths</p>
-            </div>
-        </div>
-        <div class="container">
-            <a onclick="showPage('view-home')" class="back-link"><i class="fas fa-arrow-left"></i> Back to Home</a>
-            
-            <div class="catalog-container">
-                <div class="catalog-category">
-                    <h4><i class="fas fa-flask" style="color:#00aae4;"></i> Rhodium Solutions</h4>
-                    <div class="catalog-grid">
-                        
-                        <div class="catalog-item">
-                            <div>
-                                <h5>Rhodoit White for Pen WPN</h5>
-                                <span class="item-code">2 GRAM/100ML</span>
-                                <p>Unique, ready-to-use electroplating solution specifically for pen applications.</p>
-                            </div>
-                            <div class="product-action">
-                                <div class="price-tag">₹29,000 <small>/ Bottle</small></div>
-                                <div class="action-flex">
-                                    <input type="number" id="qty-wpn" class="qty-input" value="1" min="1">
-                                    <button class="btn-wa" onclick="bookWA('Rhodoit White Pen WPN 2g/100ml', 29000, 'qty-wpn')"><i class="fab fa-whatsapp"></i> Book</button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="catalog-item">
-                            <div>
-                                <h5>Rhodoit White for Bath WB</h5>
-                                <span class="item-code">2 GRAM/100ML</span>
-                                <p>Premium ready-to-use bath electroplating solution for a sleek mirror-like finish.</p>
-                            </div>
-                            <div class="product-action">
-                                <div class="price-tag">₹28,500 <small>/ Bottle</small></div>
-                                <div class="action-flex">
-                                    <input type="number" id="qty-wb" class="qty-input" value="1" min="1">
-                                    <button class="btn-wa" onclick="bookWA('Rhodoit White Bath WB 2g/100ml', 28500, 'qty-wb')"><i class="fab fa-whatsapp"></i> Book</button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="catalog-item">
-                            <div>
-                                <h5>Rhodoit Black for Bath BB</h5>
-                                <span class="item-code">2 GRAM/1 LTR</span>
-                                <p>Premium electroplating solution for achieving a rich, dark/black rhodium finish.</p>
-                            </div>
-                            <div class="product-action">
-                                <div class="price-tag">₹45,000 <small>/ Bottle</small></div>
-                                <div class="action-flex">
-                                    <input type="number" id="qty-bb" class="qty-input" value="1" min="1">
-                                    <button class="btn-wa" onclick="bookWA('Rhodoit Black Bath BB 2g/1L', 45000, 'qty-bb')"><i class="fab fa-whatsapp"></i> Book</button>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
+        <div class="container internal-page">
+            <h2 class="page-title">RhoDoit™ Solutions</h2>
+            <p style="margin-bottom: 20px; color: var(--text-muted);">Premium ready-to-use chemical solutions for electroplating applications.</p>
+            <div class="table-wrap">
+                <table class="trading-table">
+                    <thead><tr><th class="left">PRODUCTS</th><th>PRICE</th><th>QTY</th><th>ACTION</th></tr></thead>
+                    <tbody>
+                        <tr>
+                            <td class="prod-cell"><strong>RhoDoit WB Solution (2gm)</strong><br><span class="sub-text">Packing: 100ml Bottle | Delivery: T+2</span></td>
+                            <td><div class="price-box">85000</div></td>
+                            <td><input type="number" id="cat-qty-rdwb2" value="1" min="1" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('RhoDoit WB 2gm', 85000, 'cat-qty-rdwb2')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                        <tr>
+                            <td class="prod-cell"><strong>RhoDoit WPN Solution (2gm)</strong><br><span class="sub-text">Packing: 100ml Bottle | Delivery: T+2</span></td>
+                            <td><div class="price-box">85000</div></td>
+                            <td><input type="number" id="cat-qty-rdwpn2" value="1" min="1" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('RhoDoit WPN 2gm', 85000, 'cat-qty-rdwpn2')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                        <tr>
+                            <td class="prod-cell"><strong>RhoDoit WPN Solution (1gm)</strong><br><span class="sub-text">Packing: 100ml Bottle | Delivery: T+2</span></td>
+                            <td><div class="price-box">44000</div></td>
+                            <td><input type="number" id="cat-qty-rdwpn1" value="1" min="1" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('RhoDoit WPN 1gm', 44000, 'cat-qty-rdwpn1')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                        <tr>
+                            <td class="prod-cell"><strong>RhoDoit BB Solution (2gm)</strong><br><span class="sub-text">Packing: 1 Ltr Bottle | Delivery: T+2</span></td>
+                            <td><div class="price-box">87500</div></td>
+                            <td><input type="number" id="cat-qty-rdbb2" value="1" min="1" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('RhoDoit BB 2gm', 87500, 'cat-qty-rdbb2')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                        <tr>
+                            <td class="prod-cell"><strong>Additive 100ml</strong><br><span class="sub-text">Packing: 100ml Bottle | Delivery: T+2</span></td>
+                            <td><div class="price-box">550</div></td>
+                            <td><input type="number" id="cat-qty-add" value="1" min="1" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('Additive 100ml', 550, 'cat-qty-add')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
 
+    <!-- VIEW 4: METDOIT CATALOG -->
+    <div id="view-metdoit" class="page-view">
+        <div class="container internal-page">
+            <h2 class="page-title">MetDoit™ Master Alloys</h2>
+            <p style="margin-bottom: 20px; color: var(--text-muted);">High-performance pre-mix alloys for superior casting and mechanical work.</p>
+            <div class="table-wrap">
+                <table class="trading-table">
+                    <thead><tr><th class="left">PRODUCTS</th><th>PRICE / 100g</th><th>QTY</th><th>ACTION</th></tr></thead>
+                    <tbody>
+                        <tr class="cat-header"><td colspan="4">GOLD ALLOYS</td></tr>
+                        <tr>
+                            <td class="prod-cell"><strong>PRYS 20% - 14Kt Alloy</strong><br><span class="sub-text">Delivery: 5 Days | Min Qty: 100 Gms</span></td>
+                            <td><div class="price-box">8056</div></td>
+                            <td><input type="number" id="cat-qty-prys20" value="100" min="100" step="100" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('PRYS 20% - 14Kt Alloy', 8056, 'cat-qty-prys20')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                        <tr>
+                            <td class="prod-cell"><strong>SPYS 22% - 18/22 Alloy</strong><br><span class="sub-text">Delivery: 5 Days | Min Qty: 100 Gms</span></td>
+                            <td><div class="price-box">8780</div></td>
+                            <td><input type="number" id="cat-qty-spys22" value="100" min="100" step="100" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('SPYS 22% Alloy', 8780, 'cat-qty-spys22')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                        <tr>
+                            <td class="prod-cell"><strong>PRYS 31% - 18Kt Alloy</strong><br><span class="sub-text">Delivery: 5 Days | Min Qty: 100 Gms</span></td>
+                            <td><div class="price-box">11992</div></td>
+                            <td><input type="number" id="cat-qty-prys31" value="100" min="100" step="100" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('PRYS 31% - 18Kt Alloy', 11992, 'cat-qty-prys31')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                        <tr>
+                            <td class="prod-cell"><strong>PLY 82 - Gold Alloy</strong><br><span class="sub-text">Delivery: 5 Days | Min Qty: 100 Gms</span></td>
+                            <td><div class="price-box">990</div></td>
+                            <td><input type="number" id="cat-qty-ply82" value="100" min="100" step="100" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('PLY 82 - Gold Alloy', 990, 'cat-qty-ply82')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                        <tr>
+                            <td class="prod-cell"><strong>STY 93 - Gold Alloy</strong><br><span class="sub-text">Delivery: 5 Days | Min Qty: 100 Gms</span></td>
+                            <td><div class="price-box">550</div></td>
+                            <td><input type="number" id="cat-qty-sty93" value="100" min="100" step="100" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('STY 93 - Gold Alloy', 550, 'cat-qty-sty93')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                        <tr>
+                            <td class="prod-cell"><strong>PRY82 - Gold Alloy</strong><br><span class="sub-text">Delivery: 5 Days | Min Qty: 100 Gms</span></td>
+                            <td><div class="price-box">990</div></td>
+                            <td><input type="number" id="cat-qty-pry82" value="100" min="100" step="100" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('PRY82 - Gold Alloy', 990, 'cat-qty-pry82')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
 
-    <!-- ============================================== -->
-    <!-- VIEW 4: PALLADIUM CATALOG PAGE                 -->
-    <!-- ============================================== -->
-    <div id="view-palladium" class="page-view">
-        <div class="page-header">
-            <div class="container">
-                <h1>Palladium Metal Solutions</h1>
-                <p>High Purity Palladium (Pd) for White Gold Alloying</p>
-            </div>
-        </div>
-        <div class="container">
-            <a onclick="showPage('view-home')" class="back-link"><i class="fas fa-arrow-left"></i> Back to Home</a>
-            
-            <div class="catalog-container">
-                <div class="catalog-category">
-                    <h4><i class="fas fa-coins" style="color:#b0c4de;"></i> Palladium Formats</h4>
-                    <div class="catalog-grid">
-                        
-                        <div class="catalog-item">
-                            <div>
-                                <h5>Palladium Sponge</h5>
-                                <span class="item-code">99.95% Purity</span>
-                                <p>Premium grade palladium sponge ideal for industrial chemical processing.</p>
-                            </div>
-                            <div class="product-action">
-                                <div class="price-tag">₹2,820 <small>/ Gram</small></div>
-                                <div class="action-flex">
-                                    <input type="number" id="qty-pds" class="qty-input" value="10" min="1">
-                                    <button class="btn-wa" onclick="bookWA('Palladium Sponge 99.95%', 2820, 'qty-pds')"><i class="fab fa-whatsapp"></i> Book</button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="catalog-item">
-                            <div>
-                                <h5>Palladium Grains</h5>
-                                <span class="item-code">99.9% Purity</span>
-                                <p>Easy-to-melt pure palladium grains perfect for direct integration into white gold.</p>
-                            </div>
-                            <div class="product-action">
-                                <div class="price-tag">₹2,820 <small>/ Gram</small></div>
-                                <div class="action-flex">
-                                    <input type="number" id="qty-pdg" class="qty-input" value="10" min="1">
-                                    <button class="btn-wa" onclick="bookWA('Palladium Grains 99.9%', 2820, 'qty-pdg')"><i class="fab fa-whatsapp"></i> Book</button>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
+                        <tr class="cat-header"><td colspan="4">SILVER & BRASS ALLOYS</td></tr>
+                        <tr>
+                            <td class="prod-cell"><strong>PRS64 - Silver Alloy</strong><br><span class="sub-text">Delivery: 5 Days | Min Qty: 100 Gms</span></td>
+                            <td><div class="price-box">550</div></td>
+                            <td><input type="number" id="cat-qty-prs64" value="100" min="100" step="100" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('PRS64 - Silver Alloy', 550, 'cat-qty-prs64')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                        <tr>
+                            <td class="prod-cell"><strong>PRS66 - Silver Alloy</strong><br><span class="sub-text">Delivery: 5 Days | Min Qty: 100 Gms</span></td>
+                            <td><div class="price-box">450</div></td>
+                            <td><input type="number" id="cat-qty-prs66" value="100" min="100" step="100" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('PRS66 - Silver Alloy', 450, 'cat-qty-prs66')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                        <tr>
+                            <td class="prod-cell"><strong>SPB91 - Brass Alloy</strong><br><span class="sub-text">Delivery: 5 Days | Min Qty: 100 Gms</span></td>
+                            <td><div class="price-box">207</div></td>
+                            <td><input type="number" id="cat-qty-spb91" value="100" min="100" step="100" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('SPB91 - Brass Alloy', 207, 'cat-qty-spb91')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                        <tr>
+                            <td class="prod-cell"><strong>SPB84 - Brass Alloy</strong><br><span class="sub-text">Delivery: 5 Days | Min Qty: 100 Gms</span></td>
+                            <td><div class="price-box">270</div></td>
+                            <td><input type="number" id="cat-qty-spb84" value="100" min="100" step="100" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('SPB84 - Brass Alloy', 270, 'cat-qty-spb84')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
 
-
-    <!-- ============================================== -->
-    <!-- VIEW 5: PLATINUM CATALOG PAGE                  -->
-    <!-- ============================================== -->
+    <!-- VIEW 5: PLATINUM CATALOG -->
     <div id="view-platinum" class="page-view">
-        <div class="page-header">
-            <div class="container">
-                <h1>Platinum Metal Solutions</h1>
-                <p>Premium Purity Platinum (Pt) for Luxury Casting</p>
+        <div class="container internal-page">
+            <h2 class="page-title">Platinum Products</h2>
+            <div class="info-card">
+                <h3>Current Base Ask Rate: ₹8,500 / GM</h3>
+                <p style="color: var(--text-muted); font-size: 14px;">*Note: Final billing will be calculated based on the live market rate at the exact time of booking confirmation.</p>
             </div>
-        </div>
-        <div class="container">
-            <a onclick="showPage('view-home')" class="back-link"><i class="fas fa-arrow-left"></i> Back to Home</a>
-            
-            <div class="catalog-container">
-                <div class="catalog-category">
-                    <h4><i class="far fa-gem" style="color:#e5e4e2;"></i> Platinum Formats & Pre-Mixes</h4>
-                    <div class="catalog-grid">
-                        
-                        <div class="catalog-item">
-                            <div>
-                                <h5>Pure Platinum Grains</h5>
-                                <span class="item-code">99.95% Purity</span>
-                                <p>Finest quality pure platinum grains designed for precision jewelry casting.</p>
-                            </div>
-                            <div class="product-action">
-                                <div class="price-tag">₹2,650 <small>/ Gram</small></div>
-                                <div class="action-flex">
-                                    <input type="number" id="qty-ptg" class="qty-input" value="10" min="1">
-                                    <button class="btn-wa" onclick="bookWA('Pure Platinum Grains 99.95%', 2650, 'qty-ptg')"><i class="fab fa-whatsapp"></i> Book</button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="catalog-item">
-                            <div>
-                                <h5>Platinum Ruthenium Mix</h5>
-                                <span class="item-code">Pt950 / Ru</span>
-                                <p>Industry-standard pre-mix (95% Pt, 5% Ru) providing superior hardness.</p>
-                            </div>
-                            <div class="product-action">
-                                <div class="price-tag">₹2,750 <small>/ Gram</small></div>
-                                <div class="action-flex">
-                                    <input type="number" id="qty-ptru" class="qty-input" value="10" min="1">
-                                    <button class="btn-wa" onclick="bookWA('Platinum Ruthenium Mix Pt950/Ru', 2750, 'qty-ptru')"><i class="fab fa-whatsapp"></i> Book</button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="catalog-item">
-                            <div>
-                                <h5>Platinum Cobalt Mix</h5>
-                                <span class="item-code">Pt950 / Co</span>
-                                <p>Pre-mixed alloy (95% Pt, 5% Co) known for exceptional fluidity.</p>
-                            </div>
-                            <div class="product-action">
-                                <div class="price-tag">₹2,750 <small>/ Gram</small></div>
-                                <div class="action-flex">
-                                    <input type="number" id="qty-ptco" class="qty-input" value="10" min="1">
-                                    <button class="btn-wa" onclick="bookWA('Platinum Cobalt Mix Pt950/Co', 2750, 'qty-ptco')"><i class="fab fa-whatsapp"></i> Book</button>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
+            <div class="table-wrap">
+                <table class="trading-table">
+                    <thead><tr><th class="left">PRODUCTS</th><th>BASE PRICE</th><th>QTY (GMS)</th><th>ACTION</th></tr></thead>
+                    <tbody>
+                        <tr>
+                            <td class="prod-cell"><strong>Platinum 999+ (Pt)</strong><br><span class="sub-text">Trade Unit: 10 Gms | Delivery: T+2</span></td>
+                            <td><div class="price-box">8500</div></td>
+                            <td><input type="number" id="cat-qty-pt999" value="10" min="10" step="10" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('Platinum 999+', 8500, 'cat-qty-pt999')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
 
+    <!-- VIEW 6: PALLADIUM CATALOG -->
+    <div id="view-palladium" class="page-view">
+        <div class="container internal-page">
+            <h2 class="page-title">Palladium Products</h2>
+            <div class="info-card">
+                <h3>Current Base Ask Rate: ₹6,000 / GM</h3>
+                <p style="color: var(--text-muted); font-size: 14px;">*Note: Final billing will be calculated based on the live market rate at the exact time of booking confirmation.</p>
+            </div>
+            <div class="table-wrap">
+                <table class="trading-table">
+                    <thead><tr><th class="left">PRODUCTS</th><th>BASE PRICE</th><th>QTY (GMS)</th><th>ACTION</th></tr></thead>
+                    <tbody>
+                        <tr>
+                            <td class="prod-cell"><strong>Palladium 999+ (Pd)</strong><br><span class="sub-text">Trade Unit: 10 Gms | Delivery: T+2</span></td>
+                            <td><div class="price-box">6000</div></td>
+                            <td><input type="number" id="cat-qty-pd999" value="10" min="10" step="10" class="qty-input"></td>
+                            <td><button class="book-btn" onclick="bookWA('Palladium 999+', 6000, 'cat-qty-pd999')"><i class="fab fa-whatsapp"></i> <span>BOOK</span></button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
 
-    <!-- PERSISTENT FOOTER -->
+    <!-- OTHER PAGE VIEWS (KYC & Bank) -->
+    <div id="view-kyc" class="page-view">
+        <div class="container internal-page">
+            <h2 class="page-title">KYC & Compliance</h2>
+            <div class="info-card">
+                <h3>Account Registration</h3>
+                <p>To start trading, please contact our support desk to receive your KYC registration package. Required documents include Company PAN, GST Certificate, and Authorized Signatory details.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div id="view-bank" class="page-view">
+        <div class="container internal-page">
+            <h2 class="page-title">Bank Details</h2>
+            <div class="info-card">
+                <h3>Doit Industries Limited</h3>
+                <p><strong>Bank Name:</strong> Kotak Mahindra Bank</p>
+                <p><strong>Account Number:</strong> 9711405715</p>
+                <p><strong>IFSC Code:</strong> KKBK0000643</p>
+                <p><strong>Branch:</strong> Andheri East, Mumbai</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN FOOTER -->
     <footer>
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col">
-                    <h4>Doit Industries Limited</h4>
-                    <p>India's premier supplier of Jewelry Manufacturing Consumables, specializing in Master Alloys, Plating Chemicals, and Precious Metals.</p>
+                    <h3>Doit Trade</h3>
+                    <p>India's Premier Platinum Group Metals (PGMs) & Alloy Trading Platform. Authorized suppliers of Metdoit™ master alloys and RhoDoit™ chemical solutions.</p>
                 </div>
                 <div class="footer-col">
-                    <h4>Quick Links</h4>
-                    <a onclick="showPage('view-metdoit')">Metdoit Master Alloys</a>
-                    <a onclick="showPage('view-rhodoit')">Rhodoit Chemicals</a>
-                    <a onclick="showPage('view-palladium')">Palladium & Platinum</a>
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a onclick="showPage('view-liverates')">Live Rates & Products</a></li>
+                        <li><a onclick="showPage('view-metdoit')">MetDoit Alloys</a></li>
+                        <li><a onclick="showPage('view-rhodoit')">RhoDoit Solutions</a></li>
+                        <li><a onclick="showPage('view-kyc')">KYC Compliance</a></li>
+                    </ul>
                 </div>
                 <div class="footer-col">
-                    <h4>Legal</h4>
-                    <a href="#">Terms & Conditions</a>
-                    <a href="#">Privacy Policy</a>
+                    <h3>Contact Us</h3>
+                    <ul style="color: #a0a0a0;">
+                        <li><i class="fas fa-map-marker-alt"></i> Andheri East, Mumbai - 400093</li>
+                        <li><i class="fas fa-phone-alt"></i> Booking: +91-8828851160</li>
+                        <li><i class="fas fa-envelope"></i> doittrade@doitindustries.com</li>
+                    </ul>
                 </div>
             </div>
-            <div class="copyright">&copy; 2024 Doit Industries Limited. All Rights Reserved.</div>
+            <div class="footer-bottom">
+                &copy; 2024 Doit Industries Limited. All Rights Reserved.
+            </div>
         </div>
     </footer>
 
-
-    <!-- ============================================== -->
-    <!-- JAVASCRIPT LOGIC                               -->
-    <!-- ============================================== -->
     <script>
-        // --- SPA PAGE SWITCHING LOGIC ---
-        function showPage(pageId) {
-            // Hide all pages
-            document.querySelectorAll('.page-view').forEach(page => {
-                page.classList.remove('active');
+        // --- JAVASCRIPT LOGIC ---
+        function updateClock() {
+            const now = new Date();
+            const days =['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            let str = days[now.getDay()] + ' ' + now.toLocaleTimeString();
+            document.getElementById('clock').innerText = str;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        function toggleMobileMenu() {
+            const navMenu = document.querySelector('.main-nav ul');
+            navMenu.classList.toggle('active');
+            const productsDropdown = document.getElementById('products-dropdown');
+            productsDropdown.addEventListener('click', function(e){
+                if (window.innerWidth <= 768) {
+                    e.preventDefault();
+                    this.classList.toggle('active');
+                }
             });
-            // Show requested page
-            document.getElementById(pageId).classList.add('active');
-            
-            // Remove active style from all nav links
-            document.querySelectorAll('.nav-menu a').forEach(link => {
-                link.classList.remove('active-link');
-            });
-
-            // Add active style to the correct nav link based on pageId
-            let navId = 'nav-home'; // default
-            if(pageId === 'view-metdoit') navId = 'nav-metdoit';
-            if(pageId === 'view-rhodoit') navId = 'nav-rhodoit';
-            if(pageId === 'view-palladium') navId = 'nav-palladium';
-            if(pageId === 'view-platinum') navId = 'nav-platinum';
-            document.getElementById(navId).classList.add('active-link');
-
-            // Scroll to top of the page smoothly
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-
-            // Close mobile menu if open
-            document.getElementById('navMenu').classList.remove('active');
         }
 
+        function showPage(pageId) {
+            document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            document.querySelectorAll('.main-nav a').forEach(link => link.classList.remove('active'));
+            let navId = pageId.replace('view-', 'nav-');
+            if(document.getElementById(navId)) {
+                document.getElementById(navId).classList.add('active');
+            } else {
+                if(['view-rhodoit', 'view-metdoit', 'view-platinum', 'view-palladium'].includes(pageId)) {
+                    document.querySelector('#products-dropdown > a').classList.add('active');
+                }
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (window.innerWidth <= 768) {
+                document.querySelector('.main-nav ul').classList.remove('active');
+            }
+        }
+        
         // --- WHATSAPP BOOKING FUNCTIONALITY ---
         function bookWA(productName, price, qtyElementId) {
-            // NOTE: CHANGE THIS TO YOUR ACTUAL BUSINESS WHATSAPP NUMBER (include country code, no +)
-            const waNumber = "919876543210"; 
+            // !!! IMPORTANT: Change this to your actual business WhatsApp number !!!
+            const waNumber = "918828851160"; // Updated based on marquee info
 
+            let cleanPrice = parseInt(String(price).replace(/,/g, ''));
             let qty = document.getElementById(qtyElementId).value;
-            let total = price * qty;
+            let total = cleanPrice * qty;
             
-            let msg = `Hello Doit Trade,\nI would like to book an order:\n\n*Product:* ${productName}\n*Price:* ₹${price.toLocaleString('en-IN')}\n*Quantity:* ${qty}\n*Approx Value:* ₹${total.toLocaleString('en-IN')}\n\nPlease confirm my booking.`;
+            let msg = `Hello Doit Trade,\nI would like to book an order:\n\n*Product:* ${productName}\n*Rate:* ₹${cleanPrice.toLocaleString('en-IN')}\n*Quantity:* ${qty}\n*Approx Value:* ₹${total.toLocaleString('en-IN')}\n\nPlease confirm my booking.`;
             
             let waLink = `https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`;
             window.open(waLink, '_blank');
         }
 
-        // --- LIVE RATES TERMINAL LOGIC (Rhodium, Palladium, Platinum) ---
-        let terminalData = [
-            { id: "rh", name: "RHODIUM", desc: "99.9% Purity", base: 12850, bid: 12850, ask: 12875, high: 12890, low: 12800 },
-            { id: "pd", name: "PALLADIUM", desc: "99.95% Purity", base: 2820, bid: 2820, ask: 2840, high: 2865, low: 2800 },
-            { id: "pt", name: "PLATINUM", desc: "99.95% Purity", base: 2650, bid: 2650, ask: 2670, high: 2680, low: 2640 }
-        ];
+        // --- LIVE MARKET SIMULATION LOGIC ---
+        function updateMarket() {
+            const liveMetals = { 
+                'rh': { base: 35000, spread: 5000, change: 100 }, 
+                'pd': { base: 6000, spread: 200, change: 20 }, 
+                'pt': { base: 8500, spread: 500, change: 25 }
+            };
 
-        function renderTerminal() {
-            const tbody = document.getElementById('rateBody');
-            if(!tbody) return; // safety check
-            
-            terminalData.forEach(metal => {
-                let change = Math.floor(Math.random() * 9) - 4; 
-                if(Math.random() > 0.4) {
-                    metal.bid = metal.base + change;
-                    metal.ask = metal.bid + (metal.id === 'rh' ? 25 : 20); 
-                    if(metal.bid > metal.high) metal.high = metal.bid;
-                    if(metal.bid < metal.low) metal.low = metal.bid;
-                }
-                
-                let colorClass = change > 0 ? "flash-up" : (change < 0 ? "flash-down" : "");
-                let arrow = change > 0 ? `<i class="fas fa-caret-up" style="color:#28a745; margin-right:5px;"></i>` : (change < 0 ? `<i class="fas fa-caret-down" style="color:#dc3545; margin-right:5px;"></i>` : "");
-
-                let existingRow = document.getElementById(`row-${metal.id}`);
-                if (existingRow) {
-                    let bidCell = document.getElementById(`bid-${metal.id}`);
-                    let askCell = document.getElementById(`ask-${metal.id}`);
+            for(const key in liveMetals) {
+                const buyEl = document.getElementById(`buy-${key}`);
+                const sellEl = document.getElementById(`sell-${key}`);
+                if (buyEl && Math.random() > 0.5) {
+                    let currentPrice = parseInt(buyEl.innerText.replace(/,/g, ''));
+                    let change = Math.floor(Math.random() * liveMetals[key].change * 2) - liveMetals[key].change;
+                    let newPrice = currentPrice + change;
                     
-                    bidCell.classList.remove('flash-up', 'flash-down');
-                    askCell.classList.remove('flash-up', 'flash-down');
-                    void bidCell.offsetWidth; // trigger reflow for animation
+                    updateCell(buyEl.id, newPrice, change);
+                    if (sellEl) updateCell(sellEl.id, newPrice - liveMetals[key].spread, change);
                     
-                    if(colorClass) { 
-                        bidCell.classList.add(colorClass); 
-                        askCell.classList.add(colorClass); 
-                    }
-                    bidCell.innerHTML = `${arrow} ₹${metal.bid.toLocaleString()}`;
-                    askCell.innerHTML = `₹${metal.ask.toLocaleString()}`;
-                } else {
-                    let rowHtml = `
-                        <tr id="row-${metal.id}">
-                            <td style="text-align: left;"><strong class="metal-name">${metal.name}</strong><span class="metal-desc">${metal.desc}</span></td>
-                            <td id="bid-${metal.id}" style="font-size: 20px;">₹${metal.bid.toLocaleString()}</td>
-                            <td id="ask-${metal.id}" style="font-size: 20px;">₹${metal.ask.toLocaleString()}</td>
-                            <td style="color: #888; font-size: 13px;">H: ${metal.high}<br>L: ${metal.low}</td>
-                            <td><button class="btn-book-terminal" onclick="bookWA('${metal.name} Market Rate', ${metal.ask}, 'mock-qty-${metal.id}')">BOOK NOW</button></td>
-                        </tr>
-                        <!-- Hidden input for terminal booking mock -->
-                        <input type="hidden" id="mock-qty-${metal.id}" value="1">`;
-                    tbody.insertAdjacentHTML('beforeend', rowHtml);
+                    const spotEl = document.getElementById(`spot-${key}`);
+                    if (spotEl) updateCell(spotEl.id, newPrice, change);
                 }
-            });
+            }
         }
 
-        // Init Terminal
-        renderTerminal(); 
-        setInterval(renderTerminal, 2000);
+        function updateCell(id, value, change) {
+            let el = document.getElementById(id);
+            if(el) {
+                let parent = el.closest('.price-box') || el;
+                parent.classList.remove('flash-up', 'flash-down');
+                void parent.offsetWidth; // Trigger reflow to restart animation
+                parent.classList.add(change >= 0 ? 'flash-up' : 'flash-down');
+                if (el.classList.contains('spot-price')) {
+                    el.style.color = change >= 0 ? 'var(--up-text)' : 'var(--down-text)';
+                }
+                el.innerText = value.toLocaleString('en-IN');
+            }
+        }
+        setInterval(updateMarket, 2500);
     </script>
 </body>
 </html>
